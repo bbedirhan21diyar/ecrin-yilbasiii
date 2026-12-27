@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090608">
+<title>Ecrin'e — Yeni Yılın İlk Dakikasında</title>
+<style>
+:root{--bg:#090608;--wine:#5d1025;--wine2:#8b1736;--gold:#d8b477;--gold2:#f4dfae;--cream:#f3e6d2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 35%,#29101a 0%,#10090e 45%,#070608 100%);color:var(--cream);font-family:Georgia,"Times New Roman",serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");z-index:5}
+#particles{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.particle{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--gold2);box-shadow:0 0 10px 2px #d8b47788;animation:float linear infinite;opacity:0}
+@keyframes float{0%{transform:translate3d(0,15vh,0) scale(.5);opacity:0}15%{opacity:.8}85%{opacity:.5}100%{transform:translate3d(35px,-110vh,0) scale(1.2);opacity:0}}
+.screen{position:relative;z-index:2;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:32px 18px}
+.panel{width:min(760px,100%);text-align:center;position:relative}
+.eyebrow{letter-spacing:.34em;text-transform:uppercase;font-size:10px;color:var(--gold);margin-bottom:24px}
+.ornament{color:var(--gold);font-size:22px;letter-spacing:.5em;margin:18px 0}
+h1{font-weight:400;font-size:clamp(42px,10vw,86px);line-height:1.02;margin:0;color:var(--gold2);text-shadow:0 0 30px #d8b47730}
+.subtitle{font-size:clamp(15px,3.5vw,19px);line-height:1.8;color:#d9c7b5;max-width:490px;margin:24px auto 32px}
+.name{font-style:italic;color:#e4bd83}
+.btn{border:1px solid #c59b62;background:linear-gradient(135deg,#68152b,#310b19);color:#f8e8ca;padding:15px 27px;border-radius:2px;letter-spacing:.13em;text-transform:uppercase;font-size:11px;cursor:pointer;box-shadow:0 0 28px #8b173633;transition:.3s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 35px #b17b4c44;background:linear-gradient(135deg,#8b1736,#461023)}
+.hint{font-size:11px;color:#9d8b7b;margin-top:17px;letter-spacing:.08em}
+#letterScreen{display:none;opacity:0;transition:opacity 1.4s ease}
+#letterScreen.show{display:flex}
+#letterScreen.visible{opacity:1}
+.letter{width:min(720px,100%);position:relative;padding:clamp(28px,6vw,58px) clamp(20px,6vw,64px);background:linear-gradient(145deg,#171014ed,#0d0a0cF5);border:1px solid #9c744a88;box-shadow:0 25px 100px #000b, inset 0 0 60px #64152a18}
+.letter:before{content:"";position:absolute;inset:8px;border:1px solid #c69b5b35;pointer-events:none}
+.letter:after{content:"✦";position:absolute;top:-17px;left:50%;transform:translateX(-50%);background:#100b0e;color:var(--gold);padding:0 15px;font-size:22px}
+.letter h2{font-weight:400;font-size:clamp(36px,8vw,58px);font-style:italic;color:var(--gold2);margin:5px 0 26px}
+.poem{font-size:clamp(16px,3.8vw,20px);line-height:1.9;color:#ead9c5;min-height:300px;white-space:pre-line}
+.poem .stanza{margin:0 0 22px}
+.poem .line{display:block;opacity:0;transform:translateY(9px);transition:opacity .8s,transform .8s}
+.poem .line.on{opacity:1;transform:translateY(0)}
+.signature{font-size:clamp(25px,6vw,38px);font-style:italic;color:var(--gold2);margin:28px 0 8px}
+.final{color:#d9b47b;letter-spacing:.06em;font-size:13px;margin-top:20px}
+.rose{position:fixed;font-size:clamp(35px,8vw,75px);opacity:.16;filter:drop-shadow(0 0 15px #8b1736);pointer-events:none;z-index:0;animation:sway 7s ease-in-out infinite}
+.rose.left{left:-12px;top:18%}.rose.right{right:-12px;bottom:15%;animation-delay:-3s}
+@keyframes sway{50%{transform:rotate(9deg) translateY(-12px)}}
+#finalScreen{display:none;text-align:center}
+#finalScreen.show{display:flex}
+#fireworks{position:fixed;inset:0;pointer-events:none;z-index:3}
+.final-title{font-size:clamp(35px,9vw,72px);font-weight:400;color:var(--gold2);text-shadow:0 0 35px #d8b47755;margin:0 0 18px}
+.final-copy{font-size:clamp(16px,4vw,21px);line-height:1.9;color:#ead9c5}
+.heart{color:#b83b56;font-size:24px;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{transform:scale(1.25);text-shadow:0 0 20px #b83b56}}
+.controls{position:fixed;right:15px;top:15px;z-index:8;display:none}
+.controls button{background:#170e13cc;color:var(--gold2);border:1px solid #a57d4b88;border-radius:50%;width:42px;height:42px;font-size:16px;cursor:pointer}
+.small-note{font-size:10px;color:#8d7c70;margin-top:24px}
+@media(max-width:520px){.screen{padding:24px 15px}.letter{padding:36px 22px}.poem{line-height:1.8}.rose.left{left:-20px}.rose.right{right:-20px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="particles"></div>
+<div class="rose left">✿</div><div class="rose right">✿</div>
+<canvas id="fireworks"></canvas>
+<div class="controls" id="musicControl"><button id="musicBtn" aria-label="Müziği duraklat">♫</button></div>
+
+<main>
+<section class="screen" id="intro">
+  <div class="panel">
+    <div class="eyebrow">Yeni yılın ilk dakikasında</div>
+    <div class="ornament">✧ ───────── ✧</div>
+    <h1>Bir dileğim<br><span class="name">var...</span></h1>
+    <p class="subtitle">Bu gece yeni bir yıl başlarken, sana söylemek istediğim birkaç güzel söz var <span class="name">Ecrin.</span></p>
+    <button class="btn" id="openBtn">Mektubunu aç</button>
+    <div class="hint">Sadece sana hazırlandı · 01.01</div>
+    <div class="ornament">✧</div>
+  </div>
+</section>
+
+<section class="screen" id="letterScreen">
+  <article class="letter">
+    <div class="eyebrow">Kalbimden sana</div>
+    <h2>Ecrin, ♡</h2>
+    <div class="poem" id="poem" aria-live="polite"></div>
+    <div class="signature" id="signature" style="opacity:0;transition:opacity 1.2s">İyi ki varsın Ecrin... ♡</div>
+    <div class="final" id="finalLine" style="opacity:0;transition:opacity 1.2s">Mutlu yıllar aşkım.</div>
+    <div class="ornament">✧ ─── ♡ ─── ✧</div>
+    <button class="btn" id="continueBtn" style="display:none">Son bir şey daha...</button>
+  </article>
+</section>
+
+<section class="screen" id="finalScreen">
+  <div class="panel">
+    <div class="eyebrow">Yeni bir başlangıç</div>
+    <h2 class="final-title">Nice yıllara,<br><span class="name">birlikte.</span></h2>
+    <p class="final-copy">İyi ki bu yıl yollarımız kesişti Ecrin.<br>Yeni yılda da, nice yıllarda da<br>kalbimin en güzel yeri senin olsun.</p>
+    <div class="heart">♥</div>
+    <p class="small-note">Bu mektup yalnızca sana ait.</p>
+  </div>
+</section>
+</main>
+
+<script>
+const $ = (id)=>document.getElementById(id);
+const particles = $('particles');
+for(let i=0;i<48;i++){
+  const p=document.createElement('i');p.className='particle';
+  p.style.left=Math.random()*100+'%';p.style.top=(Math.random()*100+20)+'%';
+  p.style.animationDuration=(9+Math.random()*13)+'s';
+  p.style.animationDelay=(-Math.random()*20)+'s';
+  p.style.transform=`scale(${.4+Math.random()})`;
+  particles.appendChild(p);
+}
+
+// Özgün sinematik romantik müzik: piyano benzeri melodi + yumuşak yaylı pad.
+// Mobil tarayıcıların ses politikası nedeniyle ilk buton tıklamasıyla başlar.
+let audioCtx=null, master=null, musicOn=false, musicTimer=null, noteIndex=0, padNodes=[];
+const melody=[
+  [392.00,0.85],[493.88,0.85],[587.33,1.25],[493.88,0.85],
+  [440.00,0.85],[392.00,0.85],[329.63,1.25],[392.00,1.25],
+  [349.23,0.85],[440.00,0.85],[523.25,1.25],[440.00,0.85],
+  [392.00,0.85],[329.63,0.85],[293.66,1.25],[329.63,1.25]
+];
+const chords=[
+  [196.00,246.94,293.66], [174.61,220.00,261.63],
+  [146.83,196.00,246.94], [164.81,196.00,246.94]
+];
+function pianoNote(freq, when, duration=2.2){
+  const osc=audioCtx.createOscillator(), body=audioCtx.createOscillator();
+  const env=audioCtx.createGain(), tone=audioCtx.createGain();
+  osc.type='triangle'; body.type='sine'; osc.frequency.setValueAtTime(freq,when);
+  body.frequency.setValueAtTime(freq*2,when);
+  env.gain.setValueAtTime(.0001,when);env.gain.exponentialRampToValueAtTime(.24,when+.018);
+  env.gain.exponentialRampToValueAtTime(.075,when+.22);env.gain.exponentialRampToValueAtTime(.0001,when+duration);
+  tone.gain.value=.72; osc.connect(env);body.connect(env);env.connect(tone);tone.connect(master);
+  osc.start(when);body.start(when);osc.stop(when+duration+.05);body.stop(when+duration+.05);
+}
+function playPad(){
+  const chord=chords[Math.floor(noteIndex/4)%chords.length], now=audioCtx.currentTime;
+  chord.forEach((freq,i)=>{
+    const osc=audioCtx.createOscillator(), gain=audioCtx.createGain(), filter=audioCtx.createBiquadFilter();
+    osc.type='sawtooth';osc.frequency.value=freq/2;filter.type='lowpass';filter.frequency.value=650;
+    gain.gain.setValueAtTime(.0001,now);gain.gain.linearRampToValueAtTime(.025,now+1.1);
+    gain.gain.setTargetAtTime(.0001,now+5.1,.8);
+    osc.connect(filter);filter.connect(gain);gain.connect(master);osc.start(now);osc.stop(now+8);
+  });
+}
+function startMusic(){
+  if(musicOn)return;
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  audioCtx=audioCtx||new AC();
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  master=audioCtx.createGain();master.gain.value=.0001;
+  const compressor=audioCtx.createDynamicsCompressor();
+  compressor.threshold.value=-20;compressor.knee.value=18;compressor.ratio.value=3;
+  compressor.attack.value=.015;compressor.release.value=.35;
+  master.connect(compressor);compressor.connect(audioCtx.destination);
+  master.gain.setTargetAtTime(.34,audioCtx.currentTime,.7);
+  musicOn=true;$('musicControl').style.display='block';$('musicBtn').textContent='♫';
+  const playPhrase=()=>{
+    if(!musicOn||!audioCtx)return;
+    const [freq,beat]=melody[noteIndex%melody.length], now=audioCtx.currentTime;
+    pianoNote(freq,now,2.5);
+    if(noteIndex%4===0)playPad();
+    // Alt frekanslı, yumuşak bas notası sinematik derinlik verir.
+    if(noteIndex%2===0)pianoNote(chords[Math.floor(noteIndex/4)%chords.length][0]/2,now,.95);
+    noteIndex++;
+    musicTimer=setTimeout(playPhrase,beat*720);
+  };
+  playPhrase();
+}
+function stopMusic(){
+  if(!musicOn)return;musicOn=false;clearTimeout(musicTimer);
+  if(master&&audioCtx)master.gain.setTargetAtTime(.0001,audioCtx.currentTime,.18);
+  $('musicBtn').textContent='♪';
+}
+$('musicBtn').addEventListener('click',()=>musicOn?stopMusic():startMusic());
+
+const stanzas=[
+["Takvim değişir, yıllar geçer, mevsimler döner;","ama ben yeni başlayan her yılda","yine seni seçerim."],
+["Çünkü sen, yalnızca bir sevgili değil,","hayatımın en güzel hikâyesi,","karanlığımda ışığım,","tüm hayallerimin gerçeğisin."],
+["Nice yıllara, birlikte yürüdüğümüz yollara,","aynı gökyüzüne baktığımız gecelere...","Ve daha nice mutlu yıllara,","hep el ele, hep seninle."],
+["Bir yıl daha başladı,","ve ben yine aynı dilekteyim;","Takvimler kaç kez değişirse değişsin,","her yeni yıla seninle gireyim."]
+];
+function buildPoem(){
+ const root=$('poem');let delay=450;
+ stanzas.forEach((stanza)=>{
+   const group=document.createElement('p');group.className='stanza';
+   stanza.forEach(line=>{
+     const span=document.createElement('span');span.className='line';span.textContent=line;group.appendChild(span);
+     setTimeout(()=>span.classList.add('on'),delay);delay+=850;
+   });
+   root.appendChild(group);delay+=550;
+ });
+ setTimeout(()=>{$('signature').style.opacity=1;$('finalLine').style.opacity=1;$('continueBtn').style.display='inline-block'},delay+350);
+}
+$('openBtn').addEventListener('click',()=>{
+ startMusic();$('intro').style.display='none';
+ const letter=$('letterScreen');letter.classList.add('show');
+ requestAnimationFrame(()=>letter.classList.add('visible'));
+ buildPoem();
+});
+$('continueBtn').addEventListener('click',()=>{
+ $('letterScreen').style.display='none';$('finalScreen').classList.add('show');launchFireworks();
+});
+
+// Basit altın havai fişek animasyonu
+const canvas=$('fireworks'),ctx=canvas.getContext('2d');let sparks=[],fwActive=false;
+function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+addEventListener('resize',resize);resize();
+function burst(x,y){
+ for(let i=0;i<65;i++){const a=Math.PI*2*i/65+(Math.random()-.5)*.12,s=1.2+Math.random()*4;
+ sparks.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:70+Math.random()*35,max:105,size:1+Math.random()*2})}
+}
+function launchFireworks(){
+ if(fwActive)return;fwActive=true;
+ let last=0;
+ function frame(time){
+   ctx.clearRect(0,0,innerWidth,innerHeight);
+   if(time-last>850){burst(innerWidth*(.2+Math.random()*.6),innerHeight*(.18+Math.random()*.42));last=time}
+   sparks=sparks.filter(s=>s.life>0);
+   sparks.forEach(s=>{s.x+=s.vx;s.y+=s.vy;s.vy+=.025;s.vx*=.99;s.life--;
+     ctx.globalAlpha=Math.max(0,s.life/s.max);ctx.fillStyle='#e8c58a';ctx.shadowBlur=12;ctx.shadowColor='#d8b477';
+     ctx.beginPath();ctx.arc(s.x,s.y,s.size,0,Math.PI*2);ctx.fill()});
+   ctx.globalAlpha=1;ctx.shadowBlur=0;requestAnimationFrame(frame);
+ }
+ requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
